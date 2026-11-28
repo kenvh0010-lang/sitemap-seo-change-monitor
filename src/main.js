@@ -108,7 +108,13 @@ export async function runMonitor(rawInput, deps = {}) {
       if (ev.eventType === 'unchanged' && onlyChanges) continue;
       const item = { source: g.url, domain: g.hostname, ...ev, checkedAt: new Date().toISOString() };
       const cr = await pushData(item, EVENT_NAME);
-      if (cr && cr.chargedCount === 0) break;
+      const chargeLimitHit = Boolean(
+        cr && (
+          cr.eventChargeLimitReached === true ||
+          (!('eventChargeLimitReached' in cr) && 'chargedCount' in cr && cr.chargedCount === 0)
+        )
+      );
+      if (chargeLimitHit) break;
       pushed.push(item);
       sitePushed++;
     }
@@ -118,6 +124,7 @@ export async function runMonitor(rawInput, deps = {}) {
 
   const output = { pushedEvents: pushed.length, sites: summaries };
   await setValue('OUTPUT', output);
+  console.log(JSON.stringify(output));
   return { output, pushed };
 }
 

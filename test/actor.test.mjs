@@ -55,6 +55,30 @@ test('parses robots.txt, sitemapindex, and detects added, updated, and removed U
     assert.equal(types['https://mock.test/b'], 'removed');
     assert.deepEqual(extractSitemapsFromRobots('Sitemap: https://x.test/s.xml'), ['https://x.test/s.xml']);
     assert.equal(parseSitemapXml('<urlset><url><loc>https://x.test/</loc></url></urlset>').urls.length, 1);
+
+    // Owner/free run with chargedCount === 0 and eventChargeLimitReached === false must NOT abort
+    phase = 1;
+    const r3 = await runMonitor(
+      { sitemapUrls: ['https://mock.test/sitemap_index.xml'], onlyChanges: false },
+      {
+        ...deps,
+        kvs: { getValue: async () => undefined, setValue: async () => {} },
+        pushData: async () => ({ chargedCount: 0, eventChargeLimitReached: false }),
+      }
+    );
+    assert.equal(r3.pushed.length, 2);
+
+    // PPE budget stop when eventChargeLimitReached === true
+    let count4 = 0;
+    const r4 = await runMonitor(
+      { sitemapUrls: ['https://mock.test/sitemap_index.xml'], onlyChanges: false },
+      {
+        ...deps,
+        kvs: { getValue: async () => undefined, setValue: async () => {} },
+        pushData: async () => (++count4 > 1 ? { chargedCount: 0, eventChargeLimitReached: true } : { chargedCount: 1, eventChargeLimitReached: false }),
+      }
+    );
+    assert.equal(r4.pushed.length, 1);
   } finally {
     srv.close();
   }
