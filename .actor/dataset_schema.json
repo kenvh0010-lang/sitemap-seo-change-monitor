@@ -1,0 +1,83 @@
+{
+    "$schema":  "https://apify.com/schemas/v1/dataset.ide.json",
+    "actorSpecification":  1,
+    "fields":  {
+                   "$schema":  "http://json-schema.org/draft-07/schema#",
+                   "type":  "object",
+                   "properties":  {
+                                      "previousLastmod":  {
+                                                              "type":  [
+                                                                           "string",
+                                                                           "null"
+                                                                       ],
+                                                              "title":  "Previous Last Modified"
+                                                          },
+                                      "lastmod":  {
+                                                      "type":  [
+                                                                   "string",
+                                                                   "null"
+                                                               ],
+                                                      "title":  "Last Modified"
+                                                  },
+                                      "source":  {
+                                                     "type":  "string",
+                                                     "title":  "Sitemap Source"
+                                                 },
+                                      "eventType":  {
+                                                        "type":  "string",
+                                                        "title":  "Event Type"
+                                                    },
+                                      "domain":  {
+                                                     "type":  "string",
+                                                     "title":  "Domain"
+                                                 },
+                                      "url":  {
+                                                  "type":  "string",
+                                                  "title":  "URL"
+                                              },
+                                      "checkedAt":  {
+                                                        "type":  "string",
+                                                        "title":  "Checked At"
+                                                    }
+                                  }
+               },
+    "views":  {
+                  "overview":  {
+                                   "title":  "Overview",
+                                   "transformation":  {
+                                                          "fields":  [
+                                                                         "eventType",
+                                                                         "domain",
+                                                                         "url",
+                                                                         "lastmod",
+                                                                         "checkedAt"
+                                                                     ]
+                                                      },
+                                   "display":  {
+                                                   "component":  "table",
+                                                   "properties":  {
+                                                                      "eventType":  {
+                                                                                        "format":  "text",
+                                                                                        "label":  "Event"
+                                                                                    },
+                                                                      "domain":  {
+                                                                                     "format":  "text",
+                                                                                     "label":  "Domain"
+                                                                                 },
+                                                                      "url":  {
+                                                                                  "format":  "link",
+                                                                                  "label":  "URL"
+                                                                              },
+                                                                      "lastmod":  {
+                                                                                      "format":  "text",
+                                                                                      "label":  "Lastmod"
+                                                                                  },
+                                                                      "checkedAt":  {
+                                                                                        "format":  "text",
+                                                                                        "label":  "Checked At"
+                                                                                    }
+                                                                  }
+                                               }
+                               }
+              }
+}
