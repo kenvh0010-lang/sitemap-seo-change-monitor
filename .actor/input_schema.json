@@ -1,0 +1,27 @@
+{
+  "title": "Sitemap SEO Change Monitor Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "sitemapUrls": {
+      "title": "Sitemap or robots.txt HTTPS URLs",
+      "type": "array",
+      "description": "Public HTTPS sitemap.xml or robots.txt URLs to monitor.",
+      "editor": "stringList",
+      "prefill": ["https://kenvh0010-lang.github.io/seller-margin-ledger/sitemap.xml"]
+    },
+    "maxUrlsPerSite": {
+      "title": "Max URLs per site",
+      "type": "integer",
+      "default": 1000,
+      "minimum": 10,
+      "maximum": 10000
+    },
+    "onlyChanges": {
+      "title": "Only push added, removed, or modified URLs",
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": ["sitemapUrls"]
+}

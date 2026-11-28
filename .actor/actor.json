@@ -1,0 +1,11 @@
+{
+  "actorSpecification": 1,
+  "name": "sitemap-seo-change-monitor",
+  "title": "Sitemap SEO Change Monitor",
+  "description": "Monitors robots.txt and XML sitemaps for added, removed, and updated URLs with pay-per-event change alerts.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "js-empty"
+  },
+  "dockerfile": "../Dockerfile"
+}
